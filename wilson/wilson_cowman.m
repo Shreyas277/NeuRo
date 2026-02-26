@@ -75,4 +75,5 @@ end
 
 function inverse=F_inv(a,y,theta)
 inverse=theta+(1/a)*(ln(y/(1-y)));
+
 end

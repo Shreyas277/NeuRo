@@ -12,7 +12,7 @@ params.wii = 11.  ;
 
 params.I_ext_E = 0.1 ;
 params.I_ext_I = 0.15  ; 
-params.T = 500.       ;
+params.T = 50.       ;
 params.dt = .1       ;
 params.rE_init = 0.29;
 params.rI_init = 0.5;
@@ -20,12 +20,19 @@ params.rI_init = 0.5;
 t = 0.1:params.dt:params.T;
 % [t,X]=ode23(@(t,X)wilson_cowman(params,X),tspan,[params.rE_init,params.rI_init]);
 [rE,rI]=ode_solver(params);
-
+V_i= params.wee*rE - params.wei*rI + params.I_ext_E;
 figure(1);
 plot(t,rE,'r',LineWidth=2);
 hold on;
 plot(t,rI,'b',LineWidth=2)
 hold off;
+legend('Excitatory','Inhibitory')
+
+figure(2);
+plot(t,V_i,'r',LineWidth=2);
+ylabel('Potential')
+xlabel('time')
+title('EEG')
 
 figure(3);
 h=@(rE,rI) (1/params.tau_e)*(-rE + FI(params.a_E,params.wee*rE - params.wei*rI + params.I_ext_E,params.theta_E));
@@ -47,6 +54,8 @@ for i=1:length(List)
     plot(rE,rI,LineWidth=2,LineStyle=":");
 end
 hold off;
+
+
 
 function [rE,rI]=ode_solver(params)
 range_t=params.T/params.dt;
@@ -75,5 +84,4 @@ end
 
 function inverse=F_inv(a,y,theta)
 inverse=theta+(1/a)*(ln(y/(1-y)));
-
 end
